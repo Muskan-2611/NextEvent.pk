@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<events>
+
+    <category name="Concerts">
+        <event>
+            <title>Coldplay Live in Islamabad</title>
+            <image>https://images.unsplash.com/photo-1518972559570-7cc1309f3229</image>
+            <date>20 Feb 2025</date>
+            <location>Islamabad Arena</location>
+            <description>A massive live concert featuring Coldplay with full lighting and stage effects.</description>
+        </event>
+        <event>
+            <title>Asim Azhar Mega Concert</title>
+            <image>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvb_9MJPVkgNgDWA1QtKlJ8ogLGbeJPllHvg</image>
+            <date>15 Mar 2025</date>
+            <location>Lahore Stadium</location>
+            <description>Asim Azhar returns with a spectacular live show performing his greatest hits.</description>
+        </event>
+        <event>
+            <title>Atif Aslam Live</title>
+            <image>https://i.tribune.com.pk/media/images/Atif-Aslam---Coke-Studio-Live-2021-[F]-(2)1639908911-0/Atif-Aslam---Coke-Studio-Live-2021-[F]-(2)1639908911-0.jpg</image>
+            <date>28 Apr 2025</date>
+            <location>Karachi Expo Center</location>
+            <description>Atif Aslam brings his soulful voice to Karachi for one night only.</description>
+        </event>
+        <event>
+            <title>EDM Night Karachi</title>
+            <image>https://docs.szabist.edu.pk/websites/images/Photo%20Gallery/2023/September/EDM/02.jpg</image>
+            <date>12 May 2025</date>
+            <location>Port Grand Karachi</location>
+            <description>A thrilling EDM night with international DJs and neon lighting.</description>
+        </event>
+    </category>
+
+    <category name="Festivals">
+        <event>
+            <title>Pakistan Food Festival</title>
+            <image>https://i.dawn.com/primary/2014/11/546e6958aff22.jpg</image>
+            <date>10 Feb 2025</date>
+            <location>Karachi</location>
+            <description>Experience cuisines from across Pakistan with music and fun.</description>
+        </event>
+        <event>
+            <title>Spring Festival Lahore</title>
+            <image>https://images.unsplash.com/photo-1504196606672-aef5c9cefc92</image>
+            <date>22 Mar 2025</date>
+            <location>Lahore Fort</location>
+            <description>A colorful celebration of spring with fireworks and cultural dances.</description>
+        </event>
+        <event>
+            <title>Tech Expo Islamabad</title>
+            <image>https://images.unsplash.com/photo-1519389950473-47ba0277781c</image>
+            <date>15 Apr 2025</date>
+            <location>Pak-China Center</location>
+            <description>Pakistan’s biggest technology exhibition with international brands.</description>
+        </event>
+        <event>
+            <title>Music Fiesta Karachi</title>
+            <image>https://hellosalam.pk/wp-content/uploads/2025/09/image-18.jpg</image>
+            <date>19 Jun 2025</date>
+            <location>Beach View Park</location>
+            <description>A festival with multiple artists, food stalls, and carnival rides.</description>
+        </event>
+    </category>
+
+    <category name="Matches">
+        <event>
+            <title>PSL Final 2025</title>
+            <image>https://www.aljazeera.com/wp-content/uploads/2025/05/AFP__20250525__483V99F__v1__HighRes__CricketPakPslLahoreQuetta-1748205203.jpg?w=770resize=770%2C513</image>
+            <date>18 Mar 2025</date>
+            <location>Lahore Gaddafi Stadium</location>
+            <description>The biggest match of the season featuring PSL’s top teams.</description>
+        </event>
+        <event>
+            <title>Pak vs Ind T20</title>
+            <image>https://media.assettype.com/outlookindia/2024-06/d511cf37-1d69-4531-954f-4ba0aa08f1d1/ind_pak_1_20240610.jpg??w=1080auto=format%2Ccompressfit=max</image>
+            <date>1 May 2025</date>
+            <location>National Stadium Karachi</location>
+            <description>The clash of the year — Pakistan vs India in an electrifying T20 match.</description>
+        </event>
+        <event>
+            <title>Football League Final</title>
+            <image>https://i.dawn.com/primary/2020/08/5f2f6162290a5.jpg</image>
+            <date>14 Jun 2025</date>
+            <location>Islamabad Sports Complex</location>
+            <description>The national league final with thousands of fans cheering.</description>
+        </event>
+        <event>
+            <title>Boxing Championship</title>
+            <image>https://images.unsplash.com/photo-1552072092-7f9b8d63efcb</image>
+            <date>5 Jul 2025</date>
+            <location>Karachi Expo Hall</location>
+            <description>Pakistan’s top fighters competing in a thrilling boxing championship.</description>
+        </event>
+    </category>
+
+    <category name="Other Events">
+        <event>
+            <title>Business Startup Meetup</title>
+            <image>https://images.unsplash.com/photo-1556761175-129418cb2dfe</image>
+            <date>20 Feb 2025</date>
+            <location>Karachi Business Hub</location>
+            <description>Meet entrepreneurs, investors, and startup founders.</description>
+        </event>
+        <event>
+            <title>Photography Workshop</title>
+            <image>https://images.unsplash.com/photo-1502980426475-b83966705988</image>
+            <date>15 Mar 2025</date>
+            <location>Lahore Art Gallery</location>
+            <description>A professional workshop for portrait and street photographers.</description>
+        </event>
+        <event>
+            <title>Motivational Talk by Qasim Ali Shah</title>
+            <image>https://www.iiu.edu.pk/wp-content/uploads/2019/10/1111-1.jpg</image>
+            <date>30 Apr 2025</date>
+            <location>Islamabad Hall</location>
+            <description>Transform your mindset with Pakistan’s leading motivational speaker.</description>
+        </event>
+        <event>
+            <title>Career Expo Karachi</title>
+            <image>https://images.unsplash.com/photo-1504384308090-c894fdcc538d</image>
+            <date>12 Jun 2025</date>
+            <location>Aga Khan Auditorium</location>
+            <description>Meet hiring companies, HR professionals, and universities.</description>
+        </event>
+    </category>
+
+</events>

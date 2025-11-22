@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | NextEvent.pk</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* =======================================
+       GLOBAL STYLING
+    ======================================= */
+    body {
+      margin: 0;
+      font-family: Poppins, sans-serif;
+      background: linear-gradient(180deg, #070b18 0%, #02050c 100%);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(10px);
+      padding: 20px 10%;
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      border-bottom: 1px solid #00eaff33;
+    }
+
+    header h1 {
+      margin: 0;
+      color: #00eaff;
+      text-shadow: 0 0 10px #00eaff88;
+      font-size: 24px;
+    }
+
+    nav a {
+      color: #d8d8d8;
+      margin-left: 20px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: 0.3s;
+      white-space: nowrap;
+    }
+
+    nav a:hover {
+      color: #00eaff;
+      text-shadow: 0 0 6px #00eaff;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 10% 80px 10%;
+      background: linear-gradient(180deg, #0b132a 0%, #060912 100%);
+      border-bottom: 2px solid #00eaff44;
+      border-radius: 0 0 20px 20px;
+    }
+
+    .hero-pretitle {
+      font-size: 24px;
+      font-weight: 700;
+      color: #00eaff;
+      letter-spacing: 5px;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px #00eaff, 0 0 20px #00eaff, 0 0 40px #00eaff88;
+      opacity: 0;
+    }
+
+    .hero h2 {
+      font-size: 55px;
+      color: #ffffff;
+      text-shadow: 0 0 15px #00eaff88;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      max-width: 800px;
+      color: #c9c9c9;
+      line-height: 1.7;
+    }
+
+    .section {
+      padding: 80px 10%;
+    }
+
+    .section h3 {
+      font-size: 36px;
+      margin-bottom: 25px;
+      color: #00eaff;
+      text-shadow: 0 0 10px #00eaff44;
+      text-align: center;
+    }
+
+    .section p {
+      font-size: 18px;
+      line-height: 1.7;
+      color: #d1d1d1;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    /* =======================================
+       TEAM MEMBERS 3D HOVER CARD
+    ======================================= */
+    .team-member {
+      background: #0b132a;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      border: 1px solid #1e2f4a;
+      perspective: 1000px;
+      transform-style: preserve-3d;
+      opacity: 0;
+      transform: translateY(50px) rotateY(10deg);
+      transition: transform 0.5s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .team-member:hover {
+      transform: translateY(-10px) rotateY(0deg) scale(1.05);
+      border-color: #00eaff;
+      box-shadow: 0 15px 35px rgba(0, 234, 255, 0.3);
+    }
+
+    .team-member img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #00eaff55;
+      margin-bottom: 15px;
+    }
+
+    .team-member h4 {
+      margin: 0;
+      font-size: 20px;
+      color: #00eaff;
+    }
+
+    .team-member p {
+      margin: 5px 0 0 0;
+      font-size: 16px;
+      color: #c9c9c9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      margin-top: 40px;
+      background: rgba(0, 0, 0, 0.4);
+      border-top: 1px solid #00eaff22;
+    }
+
+    /* RESPONSIVENESS */
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 5%;
+      }
+
+      header nav {
+        width: 100%;
+        margin-top: 10px;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      nav a {
+        margin-left: 0;
+        font-size: 0.9em;
+        padding: 5px 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero h2 {
+        font-size: 36px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .section h3 {
+        font-size: 28px;
+      }
+
+      .section p {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1 id="logo">NextEvent.pk</h1>
+    <nav id="nav">
+      <a href="index.html">Home</a>
+      <a href="events.html">Events</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="hero-pretitle">OUR STORY</p>
+    <h2>About NextEvent.pk</h2>
+    <p>NextEvent.pk is Pakistan’s premier platform for discovering upcoming events, concerts, festivals, and
+      matches. Our goal is to keep you updated with the latest happenings in your city and across the country, so
+      you never miss an experience worth attending.</p>
+  </section>
+
+  <section class="section">
+    <h3>Our Mission</h3>
+    <p>Our mission is to connect people with the best events in Pakistan by providing an easy-to-use platform with
+      detailed event information, live updates, and a seamless search experience. We strive to make event discovery
+      fun, engaging, and reliable.</p>
+  </section>
+
+  <section class="section">
+    <h3>Our Vision</h3>
+    <p>We envision a Pakistan where everyone can easily access information about cultural, sports, and music events.
+      By providing a centralized platform, we aim to strengthen community participation and celebrate local talent
+      and international experiences alike.</p>
+  </section>
+
+  <section class="section">
+    <h3>Meet the Team</h3>
+    <div class="team-grid">
+      <div class="team-member">
+        <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400" loading="lazy">
+        <h4>Sara Ahmed</h4>
+        <p>Founder & CEO</p>
+      </div>
+      <div class="team-member">
+        <img src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400" loading="lazy">
+        <h4>Ali Khan</h4>
+        <p>Lead Designer</p>
+      </div>
+      <div class="team-member">
+        <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400" loading="lazy">
+        <h4>Fatima Noor</h4>
+        <p>Marketing Head</p>
+      </div>
+      <div class="team-member">
+        <img src="https://thumbs.dreamstime.com/b/confident-mature-business-man-wearing-suit-standing-outdoor-vertical-portrait-confident-middle-aged-professional-entrepreneur-313675470.jpg" loading="lazy">
+        <h4>Ahmed Raza</h4>
+        <p>Tech Lead</p>
+      </div>    
+    </div>
+  </section>
+
+  <footer>
+    © 2025 NextEvent.pk — All Rights Reserved.
+  </footer>
+
+  <script>
+    // HERO ANIMATIONS
+    gsap.from(".hero-pretitle", { opacity: 0, scale: 0.8, duration: 1, ease: "back.out(1.7)" });
+    gsap.from(".hero h2", { opacity: 0, y: -50, duration: 1, delay: 0.2 });
+    gsap.from(".hero p", { opacity: 0, y: 20, duration: 1, delay: 0.4 });
+
+    // TEAM MEMBERS SCROLL ANIMATION
+    gsap.utils.toArray(".team-member").forEach((card, i) => {
+      gsap.fromTo(card,
+        { opacity: 0, y: 60, rotationY: 10, scale: 0.9 },
+        {
+          opacity: 1,
+          y: 0,
+          rotationY: 0,
+          scale: 1,
+          duration: 1,
+          delay: i * 0.15,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 85%",
+            toggleActions: "play none none none"
+          }
+        });
+    });
+
+    // SECTION TITLES/PARAGRAPHS
+    gsap.utils.toArray(".section h3, .section p").forEach((el) => {
+      gsap.from(el, {
+        scrollTrigger: el,
+        opacity: 0,
+        y: 40,
+        duration: 0.8,
+        delay: el.tagName === 'P' ? 0.2 : 0,
+        scrollTrigger: {
+          trigger: el,
+          start: "top 90%",
+          toggleActions: "play none none none"
+        }
+      });
+    });
+  </script>
+
+</body>
+
+</html>

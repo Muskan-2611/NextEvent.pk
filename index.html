@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextEvent.pk | Discover Upcoming Events in Pakistan</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* =======================================
+            GLOBAL STYLING
+        ======================================= */
+        body {
+            margin: 0;
+            font-family: Poppins, sans-serif;
+            background: linear-gradient(180deg, #070b18 0%, #02050c 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .section {
+            padding: 70px 10%;
+        }
+
+        /* =======================================
+            HEADER & NAVIGATION
+        ======================================= */
+        header {
+            background: rgba(0,0,0,0.65);
+            backdrop-filter: blur(10px);
+            padding: 20px 10%;
+            position: sticky;
+            top: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center; 
+            z-index: 100;
+            border-bottom: 1px solid #00eaff33;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #00eaff;
+            text-shadow: 0 0 10px #00eaff88;
+            font-size: 24px;
+        }
+
+        nav a {
+            color: #d8d8d8;
+            margin-left: 20px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            color: #00eaff;
+            text-shadow: 0 0 6px #00eaff;
+        }
+
+        /* =======================================
+            HERO CAROUSEL
+        ======================================= */
+
+        .hero-carousel {
+            position: relative;
+            height: 90vh;
+            overflow: hidden;
+        }
+
+        .carousel-slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        /* Overlay for Text Contrast */
+        .carousel-slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(7, 11, 24, 0.8) 0%, rgba(7, 11, 24, 0) 50%, rgba(7, 11, 24, 0.8) 100%);
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 8%;
+            transform: translateY(-50%);
+            z-index: 10;
+            max-width: 600px;
+        }
+
+        .hero-content h2 {
+            font-size: 54px;
+            margin: 0;
+            opacity: 0;
+            line-height: 1.2;
+            text-shadow: 0 0 12px #00eaff80;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            color: #d7d7d7;
+            opacity: 0;
+            margin-top: 20px;
+        }
+
+        .hero-content button {
+            padding: 15px 40px;
+            margin-top: 30px;
+            font-size: 18px;
+            background: #00eaff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            opacity: 0;
+            font-weight: bold;
+            color: #001418;
+            transition: transform 0.2s; 
+        }
+        .hero-content button:hover {
+            transform: scale(1.05); 
+        }
+
+
+        .carousel-controls {
+            position: absolute;
+            bottom: 40px;
+            left: 8%;
+            z-index: 11;
+            /* Use flexbox and gap for reliable button spacing */
+            display: flex; 
+            gap: 15px; 
+        }
+
+        .carousel-btn {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #00eaff;
+            color: #00eaff;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .carousel-btn:hover {
+            background: #00eaff;
+            color: #000;
+        }
+
+        /* =======================================
+            SECTIONS LAYOUTS
+        ======================================= */
+
+        .section h2 {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 12px #00eaff66;
+        }
+
+        /* HIGHLIGHT CARDS (Flex for Responsive Wrapping) */
+        .highlight-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center; 
+        }
+
+        .highlight-card {
+            flex: 1 1 260px;
+            background: #0f1b3b;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #1f2f4d;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 0.3s; 
+            max-width: 300px; 
+        }
+
+        .highlight-card h3 {
+            color: #00eaff;
+            text-shadow: 0 0 6px #00eaff;
+        }
+
+        .highlight-card:hover {
+            border-color: #00eaff;
+            box-shadow: 0 0 25px #00eaff55;
+            transform: translateY(-5px); 
+        }
+
+        /* TRENDING EVENTS (Grid for Auto-Fit) */
+        .trending {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); 
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .trend-card {
+            transition: transform 0.3s, box-shadow 0.3s; 
+            background: #10182e;
+            padding: 25px;
+            border-left: 4px solid #00eaff;
+            border-radius: 10px;
+            opacity: 0;
+            transform: translateX(-40px);
+        }
+
+        .trend-card:hover {
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 20px rgba(0, 234, 255, 0.15); 
+        }
+
+        /* CATEGORY GRID (Grid for Auto-Fit) */
+        .category-grid {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+            gap: 25px;
+        }
+
+        .category-box {
+            position: relative; 
+            background: #0d1937;
+            height: 200px; 
+            border-radius: 12px;
+            opacity: 0;
+            transform: translateY(50px);
+            border: 1px solid #2a3b5f;
+            cursor: pointer;
+            transition: 0.3s;
+            overflow: hidden; 
+        }
+
+        .category-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s;
+            filter: brightness(0.7);
+        }
+
+        .category-box:hover .category-image {
+            transform: scale(1.1);
+            filter: brightness(0.9);
+        }
+
+        .category-content {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .category-content h3 {
+            margin: 0;
+            font-size: 24px;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.9);
+            color: #fff;
+        }
+
+        /* SPONSORS */
+        .sponsor-row {
+            margin-top: 60px;
+            display: flex;
+            gap: 50px;
+            padding: 20px;
+            justify-content: center; 
+            flex-wrap: wrap; 
+            overflow-x: hidden; 
+        }
+
+        .sponsor {
+            height: 55px;
+            filter: grayscale(100%);
+            opacity: 0.6;
+            transition: 0.3s;
+            flex-shrink: 0; 
+            max-width: 140px; 
+        }
+
+        .sponsor:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        /* NEWSLETTER */
+        .newsletter {
+            margin-top: 70px;
+            padding: 60px;
+            background: #0b132a;
+            border-radius: 12px;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.8);
+            box-shadow: 0 0 30px #00eaff33;
+        }
+
+        .newsletter form {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .newsletter input {
+            padding: 14px;
+            border-radius: 6px;
+            border: none;
+            background: #182340;
+            color: #fff;
+            flex-grow: 1;
+            max-width: 400px;
+        }
+
+        .newsletter button {
+            padding: 14px 32px;
+            background: #00eaff;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #001418;
+            cursor: pointer;
+            transition: 0.2s;
+            flex-shrink: 0;
+        }
+
+        footer {
+            padding: 30px;
+            text-align: center;
+            background: rgba(0,0,0,0.4);
+            border-top: 1px solid #00eaff22;
+            margin-top: 40px;
+        }
+
+        /* =======================================
+            RESPONSIVENESS (Media Queries for ALL screens)
+        ======================================= */
+
+        /* Tablet (max 992px) */
+        @media (max-width: 992px) {
+            .section {
+                padding: 50px 5%;
+            }
+            header {
+                padding: 15px 5%;
+                flex-wrap: wrap;
+            }
+            header h1 {
+                font-size: 22px;
+            }
+            .hero-content h2 {
+                font-size: 40px;
+            }
+            .highlight-card {
+                flex: 1 1 45%;
+            }
+            .newsletter form {
+                flex-direction: column;
+                gap: 5px;
+            }
+            .newsletter input,
+            .newsletter button {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+
+        /* Mobile (max 600px) */
+        @media (max-width: 600px) {
+            .section {
+                padding: 40px 5%;
+            }
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px 5%;
+            }
+            header nav {
+                width: 100%;
+                margin-top: 10px;
+                display: flex;
+                flex-wrap: wrap; 
+                justify-content: space-between;
+            }
+            nav a {
+                margin-left: 0;
+                font-size: 0.9em;
+                padding: 5px 0;
+                margin: 0 2px;
+            }
+
+            .hero-carousel {
+                height: 60vh;
+            }
+            
+            /* HERO CONTENT: Center the content and restrict width */
+            .hero-content {
+                left: 50%;
+                transform: translate(-50%, -50%);
+                text-align: center;
+                width: 90%;
+                max-width: 90%;
+            }
+
+            .hero-content h2 {
+                font-size: 32px;
+            }
+            .hero-content p {
+                font-size: 16px;
+            }
+            
+            .carousel-controls {
+                left: 50%;
+                transform: translateX(-50%);
+                bottom: 25px; 
+            }
+            
+            /* Standard mobile button size */
+            .carousel-btn {
+                padding: 8px 18px; 
+                font-size: 14px; 
+            }
+
+            .highlight-card {
+                flex: 1 1 100%;
+                max-width: 100%;
+            }
+            .trending, .category-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Mobile (Extra Small Screens - max 400px) */
+        @media (max-width: 400px) {
+            /* FINAL FIX: Hide controls on very small screens to prevent overlap */
+            .carousel-controls {
+                display: none; 
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1 id="logo">NextEvent.pk</h1>
+    <nav id="nav">
+        <a href="index.html">Home</a>
+        <a href="events.html">Events</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="hero-carousel">
+    <div class="carousel-slide active"
+        style="background-image:url('https://images.unsplash.com/photo-1518972559570-7cc1309f3229?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80');">
+    </div>
+    <div class="carousel-slide"
+        style="background-image:url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80');">
+    </div>
+    <div class="carousel-slide"
+        style="background-image:url('https://images.unsplash.com/photo-1531315568193-bb9d7059f24b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80');">
+    </div>
+    <div class="carousel-slide"
+        style="background-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80');">
+    </div>
+
+    <div class="hero-content">
+        <h2 id="hero-title">Pakistan’s Ultimate Event Discovery Platform</h2>
+        <p id="hero-text">Concerts • Festivals • Matches • Tech Events — Updated Daily</p>
+        <button id="hero-btn" onclick="location.href='events.html'">Explore Events</button>
+    </div>
+
+    <div class="carousel-controls">
+        <button class="carousel-btn" id="prevBtn">Prev</button>
+        <button class="carousel-btn" id="nextBtn">Next</button>
+    </div>
+
+</section>
+
+<section class="section">
+    <h2>Why Choose NextEvent.pk?</h2>
+
+    <div class="highlight-section">
+        <div class="highlight-card"><h3>🚀 Fast XML Search</h3><p>Search events instantly across all categories.</p></div>
+        <div class="highlight-card"><h3>📅 Daily Updates</h3><p>Fresh and verified upcoming events.</p></div>
+        <div class="highlight-card"><h3>🌍 Pakistan-Wide</h3><p>Events from Karachi, Lahore, Islamabad & more.</p></div>
+        <div class="highlight-card"><h3>⭐ Curated Listings</h3><p>High-quality events only — no clutter.</p></div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Trending Events This Week</h2>
+
+    <div class="trending">
+        <div class="trend-card"><h3>Coldplay Live in Islamabad</h3><p>Nov 16 • Islamabad Arena</p></div>
+        <div class="trend-card"><h3>PSL Final 2025</h3><p>Nov 19 • Lahore</p></div>
+        <div class="trend-card"><h3>Pakistan Food Festival</h3><p>Nov 21 • Karachi</p></div>
+        <div class="trend-card"><h3>Tech Expo Lahore</h3><p>Nov 23 • Expo Centre</p></div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Browse by Category</h2>
+
+    <div class="category-grid">
+        <div class="category-box" onclick="location.href='events.html'">
+            <img src="img/bbc-1.png" alt="Live Concert Stage with spotlights" loading="lazy" class="category-image">
+            <div class="category-content"><h3>🎵 Concerts</h3></div>
+        </div>
+        <div class="category-box" onclick="location.href='events.html'">
+            <img src="img/bbc-2.png" alt="Outdoor Festival Crowd with flags" loading="lazy" class="category-image">
+            <div class="category-content"><h3>🎉 Festivals</h3></div>
+        </div>
+        <div class="category-box" onclick="location.href='events.html'">
+            <img src="img/bbc-3.png" alt="Cricket Match Stadium full of spectators" loading="lazy" class="category-image">
+            <div class="category-content"><h3>🏆 Matches</h3></div>
+        </div>
+        <div class="category-box" onclick="location.href='events.html'">
+            <img src="img/bbc-4.png" alt="Corporate Meeting and Networking event" loading="lazy" class="category-image">
+            <div class="category-content"><h3>📌 Other Events</h3></div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Our Sponsors</h2>
+
+    <div class="sponsor-row">
+        <img src="https://dummyimage.com/140x50/00eaff/001418&text=P-Telecom" class="sponsor" alt="P-Telecom Sponsor Logo">
+        <img src="https://dummyimage.com/140x50/ff4d4d/ffffff&text=Cric+Stream" class="sponsor" alt="Cric Stream Sponsor Logo">
+        <img src="https://dummyimage.com/140x50/33ff77/001418&text=City+Bank" class="sponsor" alt="City Bank Sponsor Logo">
+        <img src="https://dummyimage.com/140x50/ffffff/000000&text=Foodie+PK" class="sponsor" alt="Foodie PK Sponsor Logo">
+        <img src="https://dummyimage.com/140x50/5555ff/ffffff&text=TechWave" class="sponsor" alt="TechWave Sponsor Logo">
+    </div>
+</section>
+
+<section class="section newsletter">
+    <h2>Stay Updated</h2>
+    <p>Subscribe to get weekly updates about the biggest events.</p>
+
+    <form>
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit">Subscribe</button>
+    </form>
+</section>
+
+<footer>
+    © 2025 NextEvent.pk — All Rights Reserved.
+</footer>
+
+
+<script>
+    /* Hero Content - Adjusted delays to speed up visibility */
+    gsap.to("#hero-title", {opacity: 1, y: -10, duration: 1.2, delay: 0.1}); 
+    gsap.to("#hero-text", {opacity: 1, y: -10, duration: 1.2, delay: 0.2}); 
+    gsap.to("#hero-btn", {opacity: 1, duration: 1.2, delay: 0.3}); 
+
+    /* Highlight Cards */
+    gsap.utils.toArray(".highlight-card").forEach(card => {
+        gsap.to(card, {
+            opacity: 1,
+            y: 0,
+            duration: 1.1,
+            scrollTrigger: { trigger: card, start: "top 80%" }
+        });
+    });
+
+    /* Trending Cards */
+    gsap.utils.toArray(".trend-card").forEach(card => {
+        gsap.to(card, {
+            opacity: 1,
+            x: 0,
+            duration: 1,
+            scrollTrigger: { trigger: card, start: "top 85%" }
+        });
+    });
+
+    /* Categories */
+    gsap.utils.toArray(".category-box").forEach((box, i) => {
+        gsap.to(box, {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            delay: i * 0.1,
+            scrollTrigger: { trigger: box, start: "top 85%" }
+        });
+    });
+
+    /* Newsletter */
+    gsap.to(".newsletter", {
+        opacity: 1,
+        scale: 1,
+        duration: 1.2,
+        scrollTrigger: { trigger: ".newsletter", start: "top 80%" }
+    });
+
+    /* ============================================================
+        CAROUSEL LOGIC
+    ============================================================ */
+    const slides = document.querySelectorAll(".carousel-slide");
+    let index = 0;
+
+    function showSlide(i) {
+        slides.forEach(slide => slide.classList.remove("active"));
+        slides[i].classList.add("active");
+    }
+    
+    // Initial display
+    showSlide(index); 
+
+    document.getElementById("nextBtn").onclick = () => {
+        index = (index + 1) % slides.length;
+        showSlide(index);
+    };
+
+    document.getElementById("prevBtn").onclick = () => {
+        index = (index - 1 + slides.length) % slides.length;
+        showSlide(index);
+    };
+
+    // Auto-rotate every 6 seconds
+    setInterval(() => {
+        index = (index + 1) % slides.length;
+        showSlide(index);
+    }, 6000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events | NextEvent.pk</title>
+
+  <!-- PRELOAD SPEED BOOST -->
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Poppins, sans-serif;
+      background: #070b18;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(10px);
+      padding: 20px 10%;
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      border-bottom: 1px solid #00eaff33;
+    }
+
+    header h1 {
+      margin: 0;
+      color: #00eaff;
+      text-shadow: 0 0 10px #00eaff88;
+      font-size: 24px;
+    }
+
+    nav a {
+      color: #d8d8d8;
+      margin-left: 20px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: 0.3s;
+      white-space: nowrap;
+    }
+
+    nav a:hover {
+      color: #00eaff;
+      text-shadow: 0 0 6px #00eaff;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 5%;
+      }
+
+      header nav {
+        width: 100%;
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+
+      nav a {
+        margin-left: 0;
+        font-size: 0.9em;
+        padding: 5px 0;
+        margin: 0 2px;
+      }
+    }
+
+    .page-header {
+      background: #0b132a;
+      padding: 70px 10% 30px;
+      text-align: center;
+      border-bottom: 1px solid #00eaff44;
+    }
+
+    .search-box input {
+      width: 60%;
+      padding: 14px;
+      background: #0b1224;
+      border: 1px solid #1d2a45;
+      color: #00eaff;
+      font-size: 17px;
+      border-radius: 8px;
+    }
+
+    .category-section {
+      padding: 50px 10%;
+    }
+
+    .category-title {
+      font-size: 28px;
+      margin-bottom: 18px;
+      color: #00eaff;
+    }
+
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
+    .event-card {
+      background: #0b132a;
+      border: 1px solid #1d2f4a;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 360px;
+      opacity: 0;
+      transform: translateY(35px);
+      transition: 0.25s ease;
+    }
+
+    .event-card:hover {
+      transform: translateY(-5px);
+      border-color: #00eaff;
+    }
+
+    .event-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      background: #0a0f1c;
+    }
+
+    .event-card h3 {
+      padding: 10px;
+      font-size: 18px;
+      height: 48px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .event-card p {
+      padding: 0 12px;
+      margin: 0;
+      font-size: 14px;
+      color: #c9c9c9;
+      height: 36px;
+    }
+
+    .event-card button {
+      margin-top: auto;
+      padding: 12px;
+      background: #00eaff;
+      border: none;
+      color: #00171b;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      width: 90%;
+      max-width: 450px;
+      background: #0b132a;
+      padding: 25px;
+      border: 1px solid #00eaff55;
+      border-radius: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: rgba(0, 0, 0, 0.35);
+      border-top: 1px solid #00eaff22;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1 id="logo">NextEvent.pk</h1>
+    <nav id="nav">
+      <a href="index.html">Home</a>
+      <a href="events.html">Events</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <div class="page-header">
+    <h2>Upcoming Events in Pakistan</h2>
+    <div class="search-box">
+      <input id="search" type="text" placeholder="Search events...">
+    </div>
+  </div>
+
+  <div id="loader" style="text-align:center;padding:40px;font-size:20px;color:#00eaff;">
+    Loading events...
+  </div>
+
+  <div id="events-container"></div>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h2 id="modal-title"></h2>
+      <p id="modal-date"></p>
+      <p id="modal-location"></p>
+      <p id="modal-description"></p>
+      <button onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <footer>© 2025 NextEvent.pk — All Rights Reserved.</footer>
+
+  <script>
+    const maxInitial = 4;
+
+    fetch("events.xml")
+      .then(res => res.text())
+      .then(str => new DOMParser().parseFromString(str, "text/xml"))
+      .then(xml => loadEvents(xml));
+
+    function loadEvents(xml) {
+      const container = document.getElementById("events-container");
+      document.getElementById("loader").style.display = "none";
+
+      let html = "";
+      const categories = xml.getElementsByTagName("category");
+
+      Array.from(categories).forEach(cat => {
+        const title = cat.getAttribute("name");
+        const events = Array.from(cat.getElementsByTagName("event")).slice(0, maxInitial);
+
+        html += `<div class='category-section'>
+                  <h3 class='category-title'>${title}</h3>
+                  <div class='event-grid'>`;
+
+        events.forEach(ev => {
+          const t = ev.getElementsByTagName("title")[0].textContent;
+          const img = ev.getElementsByTagName("image")[0].textContent;
+          const date = ev.getElementsByTagName("date")[0].textContent;
+          const loc = ev.getElementsByTagName("location")[0].textContent;
+          const desc = ev.getElementsByTagName("description")[0].textContent;
+
+          html += `
+            <div class="event-card" data-title="${t.toLowerCase()}">
+              <img src="${img}" loading="lazy">
+              <h3>${t}</h3>
+              <p><strong>Date:</strong> ${date}</p>
+              <p><strong>Location:</strong> ${loc}</p>
+              <button onclick="openModal('${t}','${date}','${loc}','${desc}')">View Details</button>
+            </div>`;
+        });
+
+        html += `</div></div>`;
+      });
+
+      container.innerHTML = html;
+      animateCards();
+    }
+
+    document.getElementById("search").addEventListener("input", e => {
+      const val = e.target.value.toLowerCase().trim();
+      const categories = document.querySelectorAll(".category-section");
+
+      categories.forEach(category => {
+        let hasMatch = false;
+        const cards = category.querySelectorAll(".event-card");
+
+        cards.forEach(card => {
+          const title = card.dataset.title;
+          const date = card.querySelector("p:nth-child(3)").innerText.toLowerCase();
+          const loc = card.querySelector("p:nth-child(4)").innerText.toLowerCase();
+
+          if (title.includes(val) || date.includes(val) || loc.includes(val)) {
+            card.style.display = "flex";
+            hasMatch = true;
+          } else {
+            card.style.display = "none";
+          }
+        });
+
+        // Hide category if no cards match
+        category.style.display = hasMatch ? "block" : "none";
+      });
+    });
+
+    function openModal(title, date, location, description) {
+      document.getElementById("modal-title").innerText = title;
+      document.getElementById("modal-date").innerText = "Date: " + date;
+      document.getElementById("modal-location").innerText = "Location: " + location;
+      document.getElementById("modal-description").innerText = description;
+      document.getElementById("modal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+
+    function animateCards() {
+      gsap.utils.toArray(".event-card").forEach(card => {
+        gsap.to(card, {
+          opacity: 1,
+          y: 0,
+          duration: 0.4,
+          scrollTrigger: {
+            trigger: card,
+            start: "top 90%",
+            once: true
+          }
+        });
+      });
+    }
+  </script>
+
+</body>
+
+</html>
